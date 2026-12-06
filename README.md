@@ -165,7 +165,7 @@ Create a `.env` file in the root directory.
 
 ```env
 PORT=5000
-MONGO_URI=mongodb+srv://chakravatirahul7_db_user:luharRAHUL2026@cluster0.eqdhnc1.mongodb.net/?retryWrites=true&w=majority
+MONGO_URI=mongodb+srv://chakravatirahul7_db_user:your_password@cluster0.eqdhnc1.mongodb.net/?retryWrites=true&w=majority
 ```
 
 **Important:** Replace the placeholder with your MongoDB Atlas connection string. Never upload your actual `.env` file to GitHub.
