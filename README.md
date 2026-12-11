@@ -2,9 +2,15 @@
 
 GroceryGo is a full-stack grocery shopping web application developed as part of the **SWYNEX Internship Program**.
 
-The project combines a RESTful backend API with MongoDB database integration and a responsive React frontend to provide a smooth grocery shopping experience. Users can browse grocery products, search for items, manage their shopping cart and complete a checkout demonstration.
+The application combines a React frontend, Node.js and Express backend, and MongoDB Atlas database to provide a smooth grocery shopping experience.
 
----
+Users can browse products, search for groceries, explore categories, manage their shopping cart, and complete a checkout demonstration.
+
+## 🌐 Live Deployment
+
+- **Frontend:** https://swynex-complete-deployed-application-cex7v09r3-grocery-go.vercel.app/
+- **Backend:** https://swynex-complete-deployed-application-55tc.onrender.com
+- **Products API:** https://swynex-complete-deployed-application-55tc.onrender.com/api/products
 
 ## 🚀 Tech Stack
 
@@ -23,17 +29,19 @@ The project combines a RESTful backend API with MongoDB database integration and
 - MongoDB Atlas
 - Mongoose
 - Joi – Request Validation
-- Postman – API Testing
 
----
+### Tools & Deployment
+- Git and GitHub
+- Postman
+- Render – Backend Deployment
+- Vercel – Frontend Deployment
 
 ## ✨ Features
 
-### Task 2 – Backend API & Database
-
+### Backend API & Database
 - Create new grocery products.
 - Retrieve all products.
-- Retrieve a product by ID.
+- Retrieve individual products by ID.
 - Update existing product details.
 - Delete products.
 - Validate incoming request data using Joi.
@@ -41,8 +49,7 @@ The project combines a RESTful backend API with MongoDB database integration and
 - Store product information in MongoDB Atlas.
 - Implement RESTful API endpoints.
 
-### Task 3 – Frontend Integration
-
+### Frontend Integration
 - Responsive grocery shopping interface.
 - Dynamic product listing fetched from the backend API.
 - Search products by name.
@@ -56,7 +63,11 @@ The project combines a RESTful backend API with MongoDB database integration and
 - Loading and error states.
 - Mobile-responsive design.
 
----
+### Deployment
+- Backend deployed on Render.
+- Frontend deployed on Vercel.
+- MongoDB Atlas used as the cloud database.
+- Frontend connected to the deployed backend API.
 
 ## 📁 Project Structure
 
@@ -99,7 +110,6 @@ GroceryGo/
 ├── routes/
 │   └── productRoutes.js
 │
-├── .env
 ├── .gitignore
 ├── package.json
 ├── package-lock.json
@@ -107,13 +117,13 @@ GroceryGo/
 └── README.md
 ```
 
----
-
 ## 🔗 API Endpoints
 
-**Base URL:**
+**Production Base URL:**
 
-`http://localhost:5000/api/products`
+```text
+https://swynex-complete-deployed-application-55tc.onrender.com/api/products
+```
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -123,34 +133,30 @@ GroceryGo/
 | PUT | `/api/products/:id` | Update product |
 | DELETE | `/api/products/:id` | Delete product |
 
----
-
 ## 📦 Product Data Example
 
 ```json
 {
   "name": "Amul Milk",
-  "description": "Fresh toned milk 1 litre",
+  "description": "Fresh and healthy full cream milk",
   "price": 72,
   "category": "Dairy",
   "stock": 100
 }
 ```
 
----
-
 ## ⚙️ Installation & Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Rahul162424/SWYNEX-TASK-3-Frontend-Integration.git
+git clone https://github.com/Rahul162424/SWYNEX-Complete-Deployed-Application.git
 ```
 
 ### 2. Navigate to the project directory
 
 ```bash
-cd SWYNEX-TASK-3-Frontend-Integration
+cd SWYNEX-Complete-Deployed-Application
 ```
 
 ### 3. Install backend dependencies
@@ -165,10 +171,10 @@ Create a `.env` file in the root directory.
 
 ```env
 PORT=5000
-MONGO_URI=mongodb+srv://chakravatirahul7_db_user:your_password@cluster0.eqdhnc1.mongodb.net/?retryWrites=true&w=majority
+MONGO_URI=your_mongodb_atlas_connection_string
 ```
 
-**Important:** Replace the placeholder with your MongoDB Atlas connection string. Never upload your actual `.env` file to GitHub.
+Never upload your actual `.env` file or database credentials to GitHub.
 
 ### 5. Start the backend server
 
@@ -176,9 +182,11 @@ MONGO_URI=mongodb+srv://chakravatirahul7_db_user:your_password@cluster0.eqdhnc1.
 node server.js
 ```
 
-Backend runs at:
+Backend runs locally at:
 
-`http://localhost:5000`
+```text
+http://localhost:5000
+```
 
 ### 6. Install frontend dependencies
 
@@ -189,34 +197,38 @@ cd frontend
 npm install
 ```
 
-### 7. Start the frontend
+### 7. Configure the frontend API URL
+
+Create a `.env` file inside the `frontend` directory:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+### 8. Start the frontend
 
 ```bash
 npm run dev
 ```
 
-Open the Local URL displayed by Vite in your browser.
-
----
+Open the local URL displayed by Vite in your browser.
 
 ## 🧪 Testing
 
 ### Backend API Testing
 
-All CRUD operations were tested using Postman.
-
-Tested operations:
+CRUD operations were tested using Postman.
 
 - POST – Product creation.
-- GET – Fetch all products.
-- GET by ID – Fetch individual product.
+- GET – Retrieve all products.
+- GET by ID – Retrieve individual products.
 - PUT – Update product details.
 - DELETE – Remove a product.
 - Validation – Empty name, negative price and negative stock.
 
 ### Frontend Testing
 
-- Product fetching from MongoDB through the backend API.
+- Product fetching from the backend API.
 - Product search functionality.
 - Add to Cart functionality.
 - Quantity increment and decrement.
@@ -224,9 +236,7 @@ Tested operations:
 - Automatic total price calculation.
 - Checkout form validation.
 - Order confirmation screen.
-- Mobile responsiveness.
-
----
+- Responsive layout testing.
 
 ## 📱 Responsive Design
 
@@ -236,32 +246,26 @@ GroceryGo is designed to provide a consistent shopping experience across:
 - Tablets.
 - Mobile devices.
 
-The interface includes responsive navigation, product cards, category layouts, shopping cart and checkout sections.
-
----
-
 ## 🔒 Security
 
-- Environment variables are stored in `.env`.
-- Sensitive configuration files are excluded using `.gitignore`.
+- Environment variables are used for sensitive configuration.
+- `.env` files are excluded using `.gitignore`.
 - Request data is validated before processing.
-- `.env` and `node_modules` are not committed to GitHub.
-
----
+- Database credentials are not included in the repository.
 
 ## 👨‍💻 Author
 
-**Rahul Chakravati**
-
----
+**Kavy Jain**
 
 ## 📌 Internship Details
 
 **Organization:** SWYNEX Technologies
 
-**Project:** GroceryGo
+**Project:** GroceryGo – Full-Stack Grocery Shopping Application
 
-- **Task 2:** Backend API & Database Implementation
-- **Task 3:** Frontend Integration
+**Internship Tasks:**
+- Backend API and Database Implementation.
+- Frontend Integration.
+- Complete Application Deployment.
 
 Developed as part of the SWYNEX Internship Program.
